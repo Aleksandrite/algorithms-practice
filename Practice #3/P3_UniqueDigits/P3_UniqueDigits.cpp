@@ -6,19 +6,17 @@ int main(void) {
     printf("Enter a number: ");
     scanf("%lld", &x);
 
-    int sign = (x < 0) ? -1 : 1;
-
     long long uniqDigitsNumber = 0;
     int used = 0;
     long long divisor = 1000000000000000000LL;
 
     while (divisor > 0) {
 
-        int digit = (x / divisor) * sign;
+        int digit = x / divisor;
 
         if (digit != 0 || used != 0) {
     
-            int check = 1 << digit;
+            int check = 1 << (digit < 0 ? -digit : digit);
     
             bool isNumUniq = (used & check) == 0;
             
@@ -32,7 +30,7 @@ int main(void) {
         divisor /= 10;
     }
 
-    printf("Number with uniq digits: %lld\n", uniqDigitsNumber * sign);
+    printf("Number with uniq digits: %lld\n", uniqDigitsNumber );
 
     return 0;
 }
