@@ -1,0 +1,483 @@
+{
+    "alphabet": [
+        "1",
+        "0"
+    ],
+    "states": {
+        "q0": {
+            "0": "λ R q0",
+            "1": "1 R q2",
+            "comment": "1st: Trim lead 0s",
+            "λ": "λ L q1"
+        },
+        "q1": {
+            "0": "N",
+            "1": "N",
+            "comment": "If I = 0 -> set 0",
+            "λ": "0 R q2"
+        },
+        "q2": {
+            "0": "R",
+            "1": "R",
+            "comment": "Go through 1st num",
+            "λ": "λ R q3"
+        },
+        "q3": {
+            "0": "0 N q4",
+            "1": "1 N q4",
+            "comment": "Go to 2nd number",
+            "λ": "R"
+        },
+        "q4": {
+            "0": "λ R q4",
+            "1": "1 L q6",
+            "comment": "2nd: Trim lead 0s 0",
+            "λ": "λ L q5"
+        },
+        "q5": {
+            "0": "N",
+            "1": "N",
+            "comment": "If II = 0 -> set 0",
+            "λ": "0 L q6"
+        },
+        "q6": {
+            "0": "0 N q7",
+            "1": "1 N q7",
+            "comment": "Go to 1st number",
+            "λ": "L"
+        },
+        "q7": {
+            "0": "L",
+            "1": "L",
+            "comment": "To start 1st num",
+            "λ": "λ R q8"
+        },
+        "*/": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "*": {
+            "0": "N",
+            "1": "N",
+            "comment": "Start",
+            "λ": "N"
+        },
+        "/*": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q8": {
+            "0": "λ R q27",
+            "1": "λ R q12",
+            "comment": "Take a digit",
+            "λ": "N"
+        },
+        "q9": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q10": {
+            "0": "N",
+            "1": "N",
+            "comment": "digit = 1",
+            "λ": "N"
+        },
+        "q11": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q12": {
+            "0": "0 N q13",
+            "1": "1 N q13",
+            "comment": "1: Check len 1st",
+            "λ": "λ R q20"
+        },
+        "q13": {
+            "0": "R",
+            "1": "R",
+            "comment": "1: Go throught 1st",
+            "λ": "λ R q14"
+        },
+        "q14": {
+            "0": "0 N q16",
+            "1": "1 N q16",
+            "comment": "1: Go to 2nd num",
+            "λ": "R"
+        },
+        "q16": {
+            "0": "λ R q40",
+            "1": "λ R q17",
+            "comment": "1: comparison",
+            "λ": "N"
+        },
+        "q17": {
+            "0": "0 L q6",
+            "1": "1 L q6",
+            "comment": "1=1:check len 2",
+            "λ": "λ R print(1)"
+        },
+        "q18": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q19": {
+            "0": "N",
+            "1": "N",
+            "comment": "last digit in 1st",
+            "λ": "N"
+        },
+        "q20": {
+            "0": "0 N q21",
+            "1": "1 N q21",
+            "comment": "last 1: Go to 2nd num",
+            "λ": "R"
+        },
+        "q21": {
+            "0": "λ R q22",
+            "1": "λ R q23",
+            "comment": "last 1: comparsion",
+            "λ": "N"
+        },
+        "q22": {
+            "0": "0 N print(0)",
+            "1": "1 N print(0)",
+            "comment": "last 1>0:check len 2",
+            "λ": "λ N print(1>)"
+        },
+        "q23": {
+            "0": "λ R print(0)",
+            "1": "λ R print(0)",
+            "comment": "last 1=1:check len 2nd",
+            "λ": "λ N print(10)"
+        },
+        "q24": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q25": {
+            "0": "N",
+            "1": "N",
+            "comment": "digit = 0",
+            "λ": "N"
+        },
+        "q26": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q27": {
+            "0": "0 N q28",
+            "1": "1 N q28",
+            "comment": "0: Check len 1st",
+            "λ": "λ R q34"
+        },
+        "q28": {
+            "0": "R",
+            "1": "R",
+            "comment": "0: Go throught 1st",
+            "λ": "λ R q29"
+        },
+        "q29": {
+            "0": "0 N q31",
+            "1": "1 N q31",
+            "comment": "0: Go to 2nd num",
+            "λ": "R"
+        },
+        "q31": {
+            "0": "λ R q32",
+            "1": "λ R q33",
+            "comment": "0: comparison",
+            "λ": "N"
+        },
+        "q32": {
+            "0": "0 L q6",
+            "1": "1 L q6",
+            "comment": "0=0:chack len 2nd",
+            "λ": "λ R print(1)"
+        },
+        "q33": {
+            "0": "0 L q58",
+            "1": "1 L q58",
+            "comment": "0<1:check len 2nd",
+            "λ": "λ R print(1)"
+        },
+        "q34": {
+            "0": "0 N q35",
+            "1": "1 N q35",
+            "comment": "last 0: Go to 2nd num",
+            "λ": "R"
+        },
+        "q35": {
+            "0": "λ R q36",
+            "1": "λ R print(0)",
+            "comment": "last 0: comprasion",
+            "λ": "λ R q36"
+        },
+        "q36": {
+            "0": "λ R print(0)",
+            "1": "λ R print(0)",
+            "comment": "0=0",
+            "λ": "λ R print(10)"
+        },
+        "q37": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q38": {
+            "0": "N",
+            "1": "N",
+            "comment": "1>0",
+            "λ": "N"
+        },
+        "q39": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q40": {
+            "0": "0 L q41",
+            "1": "1 L q41",
+            "comment": "1>0:check len 2",
+            "λ": "λ L print(1)"
+        },
+        "q41": {
+            "0": "0 N q42",
+            "1": "1 N q42",
+            "comment": "Go to 1st num",
+            "λ": "L"
+        },
+        "q42": {
+            "0": "L",
+            "1": "L",
+            "comment": "To start 1st num",
+            "λ": "λ R q43"
+        },
+        "q43": {
+            "0": "λ R q44",
+            "1": "λ R q44",
+            "comment": "Take a digit",
+            "λ": "R"
+        },
+        "q44": {
+            "0": "0 R q51",
+            "1": "1 R q51",
+            "comment": "Check len 1st",
+            "λ": "λ R q46"
+        },
+        "q46": {
+            "0": "R",
+            "1": "R",
+            "comment": "last 0: Throught 1st num",
+            "λ": "λ R q47"
+        },
+        "q47": {
+            "0": "0 N q48",
+            "1": "1 N q48",
+            "comment": "last 0: Go to 2nd num",
+            "λ": "R"
+        },
+        "q48": {
+            "0": "λ R q49",
+            "1": "λ R q49",
+            "comment": "last 0: comparison",
+            "λ": "N"
+        },
+        "q49": {
+            "0": "λ R print(0)",
+            "1": "λ R print(0)",
+            "comment": "last: Check len 2",
+            "λ": "λ N print(1>)"
+        },
+        "q51": {
+            "0": "R",
+            "1": "R",
+            "comment": "d: Throught 1st num",
+            "λ": "λ R q52"
+        },
+        "q52": {
+            "0": "0 N q53",
+            "1": "1 N q53",
+            "comment": "d: Go to 2nd num",
+            "λ": "R"
+        },
+        "q53": {
+            "0": "λ R q54",
+            "1": "λ R q54",
+            "comment": "d: Comparison",
+            "λ": "N"
+        },
+        "q54": {
+            "0": "0 L q41",
+            "1": "1 L q41",
+            "comment": "d: Check len 2",
+            "λ": "λ R print(1)"
+        },
+        "q55": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q56": {
+            "0": "N",
+            "1": "N",
+            "comment": "0<1",
+            "λ": "N"
+        },
+        "q57": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q58": {
+            "0": "0 N q59",
+            "1": "1 N q59",
+            "comment": "Go to 1st num",
+            "λ": "L"
+        },
+        "q59": {
+            "0": "L",
+            "1": "L",
+            "comment": "To start 1st num",
+            "λ": "λ R q60"
+        },
+        "q60": {
+            "0": "λ R q61",
+            "1": "λ R q61",
+            "comment": "Take a digit",
+            "λ": "N"
+        },
+        "q61": {
+            "0": "0 R q62",
+            "1": "1 R q62",
+            "comment": "Check len 1st",
+            "λ": "λ R q67"
+        },
+        "q62": {
+            "0": "R",
+            "1": "R",
+            "comment": "Through 1st num",
+            "λ": "λ R q63"
+        },
+        "q63": {
+            "0": "0 N q64",
+            "1": "1 N q64",
+            "comment": "Go to 2nd num",
+            "λ": "R"
+        },
+        "q64": {
+            "0": "λ R q65",
+            "1": "λ R q65",
+            "comment": "d: Comparison",
+            "λ": "N"
+        },
+        "q65": {
+            "0": "0 L q58",
+            "1": "1 L q58",
+            "comment": "d: Check len 2",
+            "λ": "λ R print(1)"
+        },
+        "q67": {
+            "0": "0 N q68",
+            "1": "1 N q68",
+            "comment": "last d: Go to 2nd num",
+            "λ": "R"
+        },
+        "q68": {
+            "0": "λ R q69",
+            "1": "λ R q69",
+            "comment": "last d: Comparison",
+            "λ": "N"
+        },
+        "q69": {
+            "0": "λ R print(0)",
+            "1": "λ R print(0)",
+            "comment": "last d: Check len 2",
+            "λ": "λ R print(0)"
+        },
+        "q70": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q79": {
+            "0": "N",
+            "1": "N",
+            "comment": "Answer",
+            "λ": "N"
+        },
+        "q71": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "print(1)": {
+            "0": "0 N clear(1st|1)",
+            "1": "1 N clear(1st|1)",
+            "comment": "I > II print 1",
+            "λ": "L"
+        },
+        "clear(1st|1)": {
+            "0": "λ L clear(1st|1)",
+            "1": "λ L clear(1st|1)",
+            "comment": "",
+            "λ": "1 N !"
+        },
+        "print(1>)": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "1 N !"
+        },
+        "q80": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "print(0)": {
+            "0": "λ R print(0)",
+            "1": "λ R print(0)",
+            "comment": "I < II print 0",
+            "λ": "0 N !"
+        },
+        "q81": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "print(10)": {
+            "0": "N",
+            "1": "N",
+            "comment": "I = II print 10",
+            "λ": "0 L print(0|10)"
+        },
+        "print(0|10)": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "1 N !"
+        }
+    },
+    "word": ""
+}

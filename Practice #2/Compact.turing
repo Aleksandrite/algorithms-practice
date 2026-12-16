@@ -1,0 +1,297 @@
+{
+    "alphabet": [
+        "1",
+        "0"
+    ],
+    "states": {
+        "q0": {
+            "0": "λ R q0",
+            "1": "1 R q2",
+            "comment": "1st: Trim lead 0s",
+            "λ": "λ R q1"
+        },
+        "q1": {
+            "0": "λ R q1",
+            "1": "λ R print(0)",
+            "comment": "If I = 0 -> check II",
+            "λ": "λ N print(10)"
+        },
+        "q2": {
+            "0": "R",
+            "1": "R",
+            "comment": "Go through 1st num",
+            "λ": "λ R q3"
+        },
+        "q3": {
+            "0": "λ R q3",
+            "1": "1 L q7",
+            "comment": "2nd: Trim lead 0s",
+            "λ": "λ L print(1)"
+        },
+        "q4": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q5": {
+            "0": "N",
+            "1": "N",
+            "comment": "Start",
+            "λ": "N"
+        },
+        "q6": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q7": {
+            "0": "0 L q8",
+            "1": "1 L q8",
+            "comment": "Go to 1st number",
+            "λ": "L"
+        },
+        "q8": {
+            "0": "L",
+            "1": "L",
+            "comment": "To start 1st num",
+            "λ": "λ R q9"
+        },
+        "q9": {
+            "0": "λ R q13",
+            "1": "λ R q20",
+            "comment": "Take a digit",
+            "λ": "N"
+        },
+        "q10": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q11": {
+            "0": "N",
+            "1": "N",
+            "comment": "digit = 0",
+            "λ": "N"
+        },
+        "q12": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q13": {
+            "0": "0 R q14",
+            "1": "1 R q14",
+            "comment": "0: Check len 1st",
+            "λ": "λ R q16"
+        },
+        "q14": {
+            "0": "R",
+            "1": "R",
+            "comment": "0: Go throught 1st",
+            "λ": "λ R q15"
+        },
+        "q15": {
+            "0": "λ R q27",
+            "1": "λ R q34",
+            "comment": "0: comparison",
+            "λ": "R"
+        },
+        "q16": {
+            "0": "λ R q29",
+            "1": "λ R print(0)",
+            "comment": "L0: Go to 2nd & comp",
+            "λ": "R"
+        },
+        "q17": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q18": {
+            "0": "N",
+            "1": "N",
+            "comment": "digit = 1",
+            "λ": "N"
+        },
+        "q19": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q20": {
+            "0": "0 R q21",
+            "1": "1 R q21",
+            "comment": "1: Check len 1st",
+            "λ": "λ R q23"
+        },
+        "q21": {
+            "0": "R",
+            "1": "R",
+            "comment": "1: Go throught 1st",
+            "λ": "λ R q22"
+        },
+        "q22": {
+            "0": "λ R q28",
+            "1": "λ R q27",
+            "comment": "1: comparison",
+            "λ": "R"
+        },
+        "q23": {
+            "0": "λ R q30",
+            "1": "λ R q29",
+            "comment": "L1: Go to 2nd & comp",
+            "λ": "R"
+        },
+        "q24": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q25": {
+            "0": "N",
+            "1": "N",
+            "comment": "Equal bits / first mismatch",
+            "λ": "N"
+        },
+        "q26": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q27": {
+            "0": "0 L q7",
+            "1": "1 L q7",
+            "comment": "0=0|1=1:check len 2nd",
+            "λ": "λ L print(1)"
+        },
+        "q28": {
+            "0": "λ R q34",
+            "1": "λ R q34",
+            "comment": "1>0: erase 2nd digit",
+            "λ": "λ L print(1)"
+        },
+        "q29": {
+            "0": "λ R print(0)",
+            "1": "λ R print(0)",
+            "comment": "L1=1:check len 2nd",
+            "λ": "λ N print(10)"
+        },
+        "q30": {
+            "0": "λ R print(0)",
+            "1": "λ R print(0)",
+            "comment": "L1>0:check len 2",
+            "λ": "λ N print(1>)"
+        },
+        "q31": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q32": {
+            "0": "N",
+            "1": "N",
+            "comment": "0<1: normalize remaining digits",
+            "λ": "N"
+        },
+        "q33": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q34": {
+            "0": "1 L q35",
+            "1": "1 L q35",
+            "comment": "0<1:check len 2nd & set 1",
+            "λ": "λ L print(1)"
+        },
+        "q35": {
+            "0": "0 L q36",
+            "1": "0 L q36",
+            "comment": "Go to 1st & set 0",
+            "λ": "L"
+        },
+        "q36": {
+            "0": "L",
+            "1": "0 L q36",
+            "comment": "To start 1st: set 0",
+            "λ": "λ R q9"
+        },
+        "q37": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "q38": {
+            "0": "N",
+            "1": "N",
+            "comment": "Answer",
+            "λ": "N"
+        },
+        "q39": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "print(1)": {
+            "0": "λ L clear(1st|1)",
+            "1": "λ L clear(1st|1)",
+            "comment": "I > II print 1",
+            "λ": "L"
+        },
+        "clear(1st|1)": {
+            "0": "λ L clear(1st|1)",
+            "1": "λ L clear(1st|1)",
+            "comment": "",
+            "λ": "λ N print(1>)"
+        },
+        "print(1>)": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "1 N !"
+        },
+        "q43": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "print(0)": {
+            "0": "λ R print(0)",
+            "1": "λ R print(0)",
+            "comment": "I < II print 0",
+            "λ": "0 N !"
+        },
+        "q45": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "N"
+        },
+        "print(10)": {
+            "0": "N",
+            "1": "N",
+            "comment": "I = II print 10",
+            "λ": "0 L print(0|10)"
+        },
+        "print(0|10)": {
+            "0": "N",
+            "1": "N",
+            "comment": "",
+            "λ": "1 N !"
+        }
+    },
+    "word": ""
+}
