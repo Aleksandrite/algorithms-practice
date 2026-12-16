@@ -1,12 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <limits.h>
-#include <errno.h>
 
-#ifdef _WIN32
-#include <windows.h>
-#endif
+
+
+const int MAX_NUMBER = 2147483647;  // Максимальный табельный номер
 
 struct Employee
 {
@@ -54,9 +52,8 @@ int readInt(const char *message, int minValue, int maxValue)
     while (1)
     {
         readLine(message, s);
-        errno = 0;
-        long value = strtol(s, &end, 10);
-        if (errno == 0 && *end == '\0' && value >= minValue && value <= maxValue)
+        long long value = strtoll(s, &end, 10);
+        if (*end == '\0' && value >= minValue && value <= maxValue)
             return (int)value;
         printf("Введите целое число от %d до %d.\n", minValue, maxValue);
     }
@@ -103,14 +100,14 @@ int findNumber(int number)
 
 void inputEmployee(int i)
 {
-    int number = readInt("Табельный номер: ", 1, INT_MAX);
+    int number = readInt("Табельный номер: ", 1, MAX_NUMBER);
     int index = findNumber(number);
 
     // При редактировании можно оставить старый номер.
     while (index != -1 && index != i)
     {
         printf("Этот номер уже занят.\n");
-        number = readInt("Табельный номер: ", 1, INT_MAX);
+        number = readInt("Табельный номер: ", 1, MAX_NUMBER);
         index = findNumber(number);
     }
 
@@ -162,7 +159,7 @@ void searchEmployees()
     int key = readInt("1 - по табельному номеру, 2 - по должности: ", 1, 2);
     if (key == 1)
     {
-        int i = findNumber(readInt("Табельный номер: ", 1, INT_MAX));
+        int i = findNumber(readInt("Табельный номер: ", 1, MAX_NUMBER));
         if (i == -1)
             printf("Сотрудник не найден.\n");
         else
@@ -282,7 +279,7 @@ int main()
                 break;
 
             case 4:
-                i = findNumber(readInt("Табельный номер: ", 1, INT_MAX));
+                i = findNumber(readInt("Табельный номер: ", 1, MAX_NUMBER));
                 if (i == -1)
                     printf("Сотрудник не найден.\n");
                 else
