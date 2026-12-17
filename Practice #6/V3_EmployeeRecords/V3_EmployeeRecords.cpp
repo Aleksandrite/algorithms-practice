@@ -18,12 +18,20 @@ int *years = NULL;
 int element_count = 0;
 int array_size = 0;
 
-void freeArrays() {
-    
+void releaseMemory(int *numbers, 
+                    char (*jobs)[STRING_LENGTH],
+                    double *salaries,
+                    int *years) {
+
     free(numbers);
     free(jobs);
     free(salaries);
     free(years);
+}
+
+void freeArrays() {
+    
+    releaseMemory(numbers, jobs, salaries, years);
 
     numbers = NULL;
     jobs = NULL;
@@ -41,6 +49,21 @@ int getStrLen(const char str[]) {
         i++;
     
     return i;
+}
+
+bool tryCopyStr(char destination[], const char source[]) {
+
+    int sourceLength = getStrLen(source);
+
+    if (sourceLength >= STRING_LENGTH)
+        return false;
+
+    for (int i = 0; i < sourceLength; i++)
+        destination[i] = source[i];
+
+    destination[sourceLength] = END_OF_TEXT;
+
+    return true;
 }
 
 void readLine(const char *message, char str[]) {
@@ -144,7 +167,37 @@ double readSalary() {
     }
 }
 
+bool tryResizeArray(int newSize) {
+    
+    if (newSize < element_count || newSize <= 0)
+        return false;
+        
+    int *tempNumbers = (int *)malloc(newSize * sizeof(int));
+    char (*tempJobs)[STRING_LENGTH] = (char (*)[STRING_LENGTH])malloc(newSize * sizeof(char[STRING_LENGTH]));
+    double *tempSalaries = (double *)malloc(newSize * sizeof(double));
+    int *tempYears = (int *)malloc(newSize * sizeof(int));
 
+    bool allocationFailed =
+        (tempNumbers == NULL || tempJobs == NULL ||
+        tempSalaries == NULL || tempYears == NULL);
+    
+    if (allocationFailed) {
+        releaseMemory(tempNumbers, tempJobs, tempSalaries, tempYears);
+        return false;
+    }
+
+    for (int i = 0; i < element_count; i++) {
+        tempNumbers[i] = numbers[i];
+        tempSalaries[i] = salaries[i];
+        tempYears[i] = years[i];
+        
+        bool copyFailed = !tryCopyStr(tempJobs[i], jobs[i]);
+        if (copyFailed) {
+            releaseMemory(tempNumbers, tempJobs, tempSalaries, tempYears);
+            return false;
+        }
+    }
+}
 
 int main(void) {
 
